@@ -1,0 +1,29 @@
+[project]
+name = "receiptai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { email = "joona.manninen7@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.6.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+receiptai = "receiptai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
