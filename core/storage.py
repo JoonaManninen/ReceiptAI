@@ -109,3 +109,11 @@ def export_to_csv(output_path: str | Path = "expenses.csv") -> Path:
         writer.writeheader()
         writer.writerows(rows)
     return out
+
+def clear_all_receipts(db_path: Path = DB_PATH) -> int:
+    """Deletes all saved receipts and resets the auto-increment ID counter."""
+    with sqlite3.connect(db_path) as conn:
+        cur = conn.execute("DELETE FROM receipts")
+        conn.execute("DELETE FROM sqlite_sequence WHERE name = 'receipts'")
+        conn.commit()
+        return cur.rowcount
